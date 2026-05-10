@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#fef0ea">
+  <meta name="description" content="Тёплые слова благодарности и любви для самой нежной Катюши">
+  <title>Катюша | Ты мой свет</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #fef9f0 0%, #ffe8e0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      font-family: 'Quicksand', 'Segoe UI', sans-serif;
+      position: relative;
+    }
+
+    /* нежные размытые пятна */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 10% 20%, rgba(255, 210, 190, 0.25), transparent 65%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 90% 80%, rgba(255, 180, 160, 0.2), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card {
+      max-width: 820px;
+      width: 100%;
+      background: rgba(255, 248, 245, 0.94);
+      backdrop-filter: blur(1px);
+      border-radius: 64px 48px 72px 56px;
+      box-shadow: 0 30px 50px rgba(180, 100, 70, 0.15), 0 10px 25px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255,255,240,0.8);
+      padding: 2.5rem 2rem;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 215, 200, 0.7);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* декоративная вязь */
+    .card::before {
+      content: "❤️";
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2rem;
+      filter: drop-shadow(0 2px 5px rgba(200, 100, 80, 0.3));
+      background: #fff2ec;
+      padding: 0 16px;
+      border-radius: 100px;
+      line-height: 1;
+      color: #eb7a6e;
+    }
+
+    .letter-content {
+      position: relative;
+    }
+
+    .greeting {
+      font-size: 1.9rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+      color: #c06a5a;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.3px;
+      border-left: 5px solid #f3b6a2;
+      padding-left: 20px;
+    }
+
+    .text-block {
+      margin: 1.8rem 0;
+      font-size: 1.2rem;
+      line-height: 1.65;
+      color: #3e2c27;
+      font-weight: 500;
+    }
+
+    .text-block p {
+      margin-bottom: 1.35rem;
+      text-indent: 0;
+    }
+
+    .highlight-name {
+      background: linear-gradient(120deg, #ffe0d6, #fff0ea);
+      display: inline-block;
+      padding: 0 6px;
+      border-radius: 20px;
+      font-weight: 600;
+      color: #bc6f5e;
+      font-family: 'Playfair Display', serif;
+      box-shadow: inset 0 0 0 1px rgba(255,210,190,0.6);
+    }
+
+    .heart-line {
+      text-align: center;
+      font-size: 1.8rem;
+      margin: 0.5rem 0 1rem;
+      letter-spacing: 8px;
+      color: #e6a393;
+    }
+
+    .delicate-quote {
+      font-style: italic;
+      font-weight: 500;
+      background: rgba(255, 230, 220, 0.5);
+      border-radius: 48px;
+      padding: 0.2rem 1rem;
+      display: inline-block;
+    }
+
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      text-align: right;
+      font-size: 1rem;
+      border-top: 2px dotted #f5cfc0;
+      color: #b37b6b;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .floating-emoji {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      font-size: 2rem;
+      opacity: 0.6;
+      animation: float 3s infinite alternate;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); opacity: 0.4;}
+      100% { transform: translateY(-12px); opacity: 0.9;}
+    }
+
+    /* адаптив */
+    @media (max-width: 580px) {
+      .card {
+        padding: 1.8rem 1.4rem;
+        border-radius: 42px 32px 48px 36px;
+      }
+      .text-block {
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+      .greeting {
+        font-size: 1.6rem;
+        padding-left: 15px;
+      }
+      .heart-line {
+        font-size: 1.3rem;
+        letter-spacing: 4px;
+      }
+    }
+
+    /* акцент на любовных словах */
+    .cute-highlight {
+      font-weight: 600;
+      color: #c25744;
+      background: linear-gradient(135deg, #ffe0d3, #fff4ed);
+      border-radius: 30px;
+      padding: 0 6px;
+      display: inline-block;
+    }
+
+    .signature {
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    /* нежные точки при клике/курсоре (сердечки) */
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.1rem;
+      z-index: 9999;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 0 2px rgba(235, 122, 110, 0.3));
+    }
+
+    /* для сенсорных устройств - легкий тактильный отклик */
+    @media (hover: hover) and (pointer: fine) {
+      .card {
+        transition: transform 0.2s ease;
+      }
+      .card:hover {
+        transform: scale(1.01);
+      }
+    }
+
+    button, a, .card {
+      user-select: none; /* чтобы случайно не выделять текст */
+    }
+
+    .heart-divider {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 1.3rem;
+      margin: 1rem 0 0.5rem;
+      color: #e2a38e;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="letter-content">
+    <div class="greeting">
+      Котенок…
+    </div>
+
+    <div class="text-block">
+      <p>Я пишу эти строки и чувствую, как тепло разливается в груди. Мне так хочется сказать тебе спасибо за всё, что ты делаешь для меня.</p>
+      
+      <p>Спасибо тебе, <span class="cute-highlight">моя добрая девочка</span>, за твою нежность, которая согревает меня даже в самые хмурые дни. Ты словно маленький солнечный зайчик – всегда умеешь поднять настроение одной своей улыбкой. Когда ты смеешься, мой мир становится цветным, а проблемы кажутся такими незначительными.</p>
+      
+      <p>Я хочу поблагодарить тебя, <span class="cute-highlight">мое счастье</span>, за всё, что ты делаешь для меня. За то, как ты умеешь слушать и поддерживать, за твои объятия и сказочные поцелуи… Ты невероятная, сильная, но такая хрупкая, смешная и ласковая, как котенок, но при этом невероятно заботливая.</p>
+      
+      <p><span class="highlight-name">Катюша</span>, ты – мое вдохновение и настоящий бриллиант. Спасибо тебе за каждую минуту, проведённую рядом. Рядом с тобой я становлюсь лучше, добрее и сильнее. Ты делаешь этот мир прекрасным только тем, что существуешь. Спасибо, что ты есть у меня, <span class="cute-highlight">моя самая лучшая, нежная и любимая</span>. Я тебя очень сильно люблю, малыш.</p>
+    </div>
+    
+    <div class="heart-line">
+      ~ ☆ 🩷 ☆ ~
+    </div>
+    
+    <footer>
+      <span class="signature">Всегда твой Ваня,<br>с теплом в сердце.</span>
+    </footer>
+  </div>
+</div>
+
+<div class="floating-emoji">
+  🐱✨
+</div>
+
+<script>
+  (function() {
+    // ─── нежнейший эффект "искорки-сердечки" при движении мыши (только на десктопах) ───
+    // а также лёгкий эффект "дождя из сердечек" по клику (для мобильных и десктопов)
+    
+    const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    
+    // функция создания плавающего сердечка в заданных координатах (x, y)
+    function createHeartAt(x, y, emoji = '💖') {
+      const heartSpan = document.createElement('div');
+      heartSpan.className = 'floating-heart';
+      // вариативность смайлов: иногда больше любви
+      const heartsList = ['💕', '💗', '💖', '🌸', '✨', '💓', '💞', '🩷'];
+      const useRandom = Math.random() > 0.6;
+      const finalEmoji = useRandom ? heartsList[Math.floor(Math.random() * heartsList.length)] : emoji;
+      heartSpan.innerHTML = finalEmoji;
+      heartSpan.style.left = (x - 8) + 'px';
+      heartSpan.style.top = (y - 8) + 'px';
+      heartSpan.style.fontSize = (Math.random() * 10 + 12) + 'px'; // от 12px до 22px
+      heartSpan.style.opacity = '0.75';
+      heartSpan.style.transition = 'all 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.1)';
+      document.body.appendChild(heartSpan);
+      
+      // анимация улетания вверх и растворения
+      requestAnimationFrame(() => {
+        heartSpan.style.transform = `translateY(${-50 + (Math.random() * 30 - 15)}px) translateX(${Math.random() * 40 - 20}px) rotate(${Math.random() * 30 - 15}deg)`;
+        heartSpan.style.opacity = '0';
+      });
+      
+      setTimeout(() => {
+        if (heartSpan && heartSpan.remove) heartSpan.remove();
+      }, 900);
+    }
+    
+    // 1. Деликатный трейлинг от мыши (только если не только тач, и не слишком агрессивный)
+    if (!isTouchDevice && window.innerWidth > 768) {
+      let mouseMoveTimer = null;
+      let lastX = 0, lastY = 0;
+      document.body.addEventListener('mousemove', (e) => {
+        if (mouseMoveTimer) return;
+        mouseMoveTimer = setTimeout(() => {
+          // небольшая задержка для плавности, чтобы не перегружать
+          const distance = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+          if (distance > 8) {
+            // добавляем сердечко с вероятностью 35% для нежности
+            if (Math.random() < 0.35) {
+              createHeartAt(e.clientX, e.clientY, '💕');
+            }
+            lastX = e.clientX;
+            lastY = e.clientY;
+          }
+          mouseMoveTimer = null;
+        }, 15);
+      });
+    }
+    
+    // 2. Приятный сюрприз по клику / касанию в любом месте страницы — появляется маленький фейерверк из сердечек 🌸
+    function handleTapOrClick(e) {
+      // получаем координаты из события (для тач-событий берем первый touch)
+      let clientX, clientY;
+      if (e.touches) {
+        // событие касания
+        if (e.touches.length) {
+          clientX = e.touches[0].clientX;
+          clientY = e.touches[0].clientY;
+        } else if (e.changedTouches && e.changedTouches.length) {
+          clientX = e.changedTouches[0].clientX;
+          clientY = e.changedTouches[0].clientY;
+        } else {
+          return;
+        }
+      } else {
+        clientX = e.clientX;
+        clientY = e.clientY;
+      }
+      
+      if (!clientX || !clientY) return;
+      
+      // Создаём от 1 до 3 сердечек в момент клика для тёплого отклика
+      const heartsCount = Math.floor(Math.random() * 2) + 1; // 1 или 2
+      for (let i = 0; i < heartsCount; i++) {
+        setTimeout(() => {
+          const offsetX = (Math.random() - 0.5) * 20;
+          const offsetY = (Math.random() - 0.5) * 15;
+          createHeartAt(clientX + offsetX, clientY + offsetY, '💖');
+        }, i * 45);
+      }
+      
+      // изредка при клике дополнительное мерцание (можно небольшое "пузырьковое" сердечко над карточкой)
+      if (Math.random() < 0.4) {
+        const cardEl = document.querySelector('.card');
+        if (cardEl) {
+          const rect = cardEl.getBoundingClientRect();
+          const randX = rect.left + Math.random() * rect.width;
+          const randY = rect.top + Math.random() * rect.height;
+          createHeartAt(randX, randY, '🌸');
+        }
+      }
+    }
+    
+    // Добавляем обработчики: для клика мышью и для касания (чтобы не дублировать, но touchstart тоже даёт отклик)
+    document.body.addEventListener('click', handleTapOrClick);
+    if (isTouchDevice) {
+      document.body.addEventListener('touchstart', handleTapOrClick, { passive: false });
+    }
+    
+    // дополнительная атмосфера: после загрузки страницы добавить легкие парящие сердечки через интервал
+    let intervalCount = 0;
+    const bgHeartInterval = setInterval(() => {
+      // Не перегружаем, всего несколько раз и с паузой, чтобы было приятно
+      if (intervalCount > 18) {
+        clearInterval(bgHeartInterval);
+        return;
+      }
+      intervalCount++;
+      // создаем пару сердечек внизу экрана (как легкое напоминание)
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const randX = 20 + Math.random() * (vw - 50);
+      const randY = vh - 40 + (Math.random() * 30 - 15);
+      createHeartAt(randX, randY, '✨');
+      
+      if (intervalCount % 3 === 0) {
+        // иногда дополнительное сердечко из центра
+        const centerX = vw / 2;
+        const centerY = vh / 1.8;
+        createHeartAt(centerX + (Math.random() - 0.5) * 40, centerY + (Math.random() - 0.5) * 30, '💗');
+      }
+    }, 2800);
+    
+    // очистка интервала при уходе со страницы (опционально)
+    window.addEventListener('beforeunload', () => {
+      if (bgHeartInterval) clearInterval(bgHeartInterval);
+    });
+    
+    // Маленькая "ватная" анимация для заголовка — нежно мерцает градиентом имени
+    const highlightNameSpan = document.querySelector('.highlight-name');
+    if (highlightNameSpan) {
+      setInterval(() => {
+        if (Math.random() > 0.7) {
+          highlightNameSpan.style.transition = 'box-shadow 0.2s';
+          highlightNameSpan.style.boxShadow = 'inset 0 0 0 2px #f5bfae';
+          setTimeout(() => {
+            if (highlightNameSpan) highlightNameSpan.style.boxShadow = 'inset 0 0 0 1px rgba(255,210,190,0.6)';
+          }, 400);
+        }
+      }, 2100);
+    }
+    
+    // подвижные лепестки по фону? Добавим легкий респонсивный эффект: при ресайзе не ломаем ничего
+    window.addEventListener('resize', () => {
+      // ничего не делаем, только сохраняем адаптивность
+    });
+    
+    // Для самых маленьких экранов мы не перегружаем эффекты, но сердечки по клику всё равно работают
+    // ⚡️ Бесконечно нежный hover для подписи
+    const footerEl = document.querySelector('footer');
+    if (footerEl) {
+      footerEl.addEventListener('mouseenter', () => {
+        const heartInFooter = document.createElement('span');
+        heartInFooter.innerHTML = ' 🩷';
+        heartInFooter.style.fontSize = '1.2rem';
+        heartInFooter.style.display = 'inline-block';
+        heartInFooter.style.transition = 'opacity 0.3s';
+        const signSpan = footerEl.querySelector('.signature');
+        if (signSpan && !footerEl.querySelector('.dynamic-heart')) {
+          const extraHeart = document.createElement('span');
+          extraHeart.className = 'dynamic-heart';
+          extraHeart.innerHTML = ' 🩷';
+          extraHeart.style.opacity = '0.7';
+          signSpan.appendChild(extraHeart);
+          setTimeout(() => {
+            if (extraHeart) extraHeart.style.opacity = '1';
+            setTimeout(() => {
+              if (extraHeart) extraHeart.remove();
+            }, 800);
+          }, 50);
+        }
+      });
+    }
+    
+    // Капелька романтики: при скролле (если есть) - ничего агрессивного
+    let scrollTimeout;
+    window.addEventListener('scroll', () => {
+      if (scrollTimeout) clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(() => {
+        // при скролле создаем одно легкое сердечко
+        const y = window.scrollY + window.innerHeight / 2;
+        const x = window.innerWidth / 2;
+        if (Math.random() < 0.2) createHeartAt(x, y, '🩷');
+      }, 200);
+    });
+    
+    // Настройка для предотвращения нежелательного выделения текста (чтобы сохранить атмосферу)
+    const styleNoSelect = document.createElement('style');
+    styleNoSelect.textContent = `
+      .cute-highlight, .highlight-name {
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .card {
+        -webkit-tap-highlight-color: rgba(255, 200, 180, 0.2);
+      }
+    `;
+    document.head.appendChild(styleNoSelect);
+    
+    // Лёгкая инициализация console friendly (не пишем в консоль лишнего)
+  })();
+</script>
+</body>
+</html>
